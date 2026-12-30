@@ -313,6 +313,19 @@ Every flight is saved to a CSV file automatically while you fly.
 
 **Turn it off:** set `logging.save_flight_csv: false` in `config/drone_config.yaml`.
 
+### Cleaning up old files
+
+KOMPAS can delete its oldest files, so they don't fill the disk. Both settings are in `config/drone_config.yaml`:
+
+| Setting | Default | What is kept |
+|---|---|---|
+| `logging.keep_flight_logs` | `100` | The newest flight CSVs in `logs/`. Older ones are deleted after each flight. |
+| `video.keep_recordings` | `0` | The newest recordings in `video.recording_directory`, and the same number of snapshots. Older ones are deleted after each recording, with their `_metadata.json` file. |
+
+`0` keeps everything, so recordings are never deleted unless you change the setting.
+
+Only files with the names KOMPAS gives them are deleted. To keep a flight for good, rename its file or move it to another folder.
+
 ## Troubleshooting
 
 ### Connection Issues

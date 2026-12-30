@@ -65,6 +65,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "video_codec": "mp4v",
         "auto_start_stream": False,
         "recording_directory": "recordings",
+        "keep_recordings": 0,         # newest recordings to keep; 0 = keep all
     },
     "hud": {
         "enable_hud": True,
@@ -83,6 +84,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "logging": {
         "level": "INFO",
         "save_flight_csv": True,
+        "keep_flight_logs": 100,      # newest flight CSVs to keep; 0 = keep all
     },
     "advanced": {
         "enable_debug_mode": False,
@@ -275,6 +277,7 @@ class ConfigManager:
         codec = self.get("video.video_codec")
         if not (isinstance(codec, str) and len(codec) == 4):
             errors.append(f"video.video_codec must be a 4-character FourCC, got {codec!r}")
+        number("video.keep_recordings", 0, 100000, integer=True)
         for channel in ("hud_color_r", "hud_color_g", "hud_color_b",
                         "warning_color_r", "warning_color_g", "warning_color_b"):
             number(f"hud.{channel}", 0, 255, integer=True)
@@ -309,6 +312,7 @@ class ConfigManager:
         save_csv = self.get("logging.save_flight_csv")
         if not isinstance(save_csv, bool):
             errors.append(f"logging.save_flight_csv must be true or false, got {save_csv!r}")
+        number("logging.keep_flight_logs", 0, 100000, integer=True)
 
         return errors
 

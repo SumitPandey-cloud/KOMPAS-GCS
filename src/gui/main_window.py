@@ -556,8 +556,10 @@ class DroneControllerGUI:
         self.connection.set_telemetry_callback(self.on_telemetry_received)
         self.connection.set_connection_callback(self.on_connection_changed)
 
-        save_csv = bool(self.config.get('logging', {}).get('save_flight_csv', True))
-        self.telemetry_logger = TelemetryLogger() if save_csv else None
+        logging_cfg = self.config.get('logging', {})
+        save_csv = bool(logging_cfg.get('save_flight_csv', True))
+        keep_logs = int(logging_cfg.get('keep_flight_logs', 100))
+        self.telemetry_logger = TelemetryLogger(keep_files=keep_logs) if save_csv else None
         self.controller = DroneController(self.connection, telemetry_logger=self.telemetry_logger)
         # Limits come from the config, not the controller's built-in defaults.
         self.controller.min_battery = self.config.get('safety', {}).get('min_battery_level', 20)

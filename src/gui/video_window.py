@@ -15,6 +15,7 @@ import logging
 from typing import Optional, Dict, Any
 
 from communication.video_stream import VideoStream, HUDOverlay
+from utils.file_retention import remove_old_recordings
 
 class VideoWindow:
     """Video display window with HUD overlay"""
@@ -436,6 +437,10 @@ class VideoWindow:
         self.recording_var.set("")
         
         self.logger.info(f"Recording stopped: {self.recording_filename}")
+        video_cfg = self.config.get('video') or {}
+        remove_old_recordings(video_cfg.get('recording_directory', 'recordings'),
+                              int(video_cfg.get('keep_recordings', 0)),
+                              just_saved=self.recording_filename)
         messagebox.showinfo("Recording", f"Recording saved: {self.recording_filename}")
     
     def take_snapshot(self):
