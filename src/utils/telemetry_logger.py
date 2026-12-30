@@ -11,6 +11,8 @@ from pathlib import Path
 from typing import Dict, Any, Optional, List
 import logging
 
+from utils.file_retention import remove_old_flight_logs
+
 
 class TelemetryLogger:
     """Logs parsed telemetry data to CSV files during flight.
@@ -42,15 +44,17 @@ class TelemetryLogger:
         'temperature_low',    # Low temperature sensor (Celsius)
     ]
 
-    def __init__(self, log_dir: str = "logs"):
+    def __init__(self, log_dir: str = "logs", keep_files: int = 0):
         """
         Initialize the telemetry logger.
 
         Args:
             log_dir: Directory to store log files (default: "logs")
+            keep_files: Newest flight logs to keep after each flight; 0 keeps all
         """
         self.log_dir = Path(log_dir)
         self.log_dir.mkdir(parents=True, exist_ok=True)
+        self.keep_files = keep_files
 
         self.logger = logging.getLogger(__name__)
 
@@ -178,8 +182,10 @@ class TelemetryLogger:
                 return True
 
             try:
+                finished_file = self._current_file
                 self._cleanup()
                 self.logger.info("Stopped telemetry logging")
+                remove_old_flight_logs(self.log_dir, self.keep_files, just_saved=finished_file)
                 return True
 
             except Exception as e:

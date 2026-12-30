@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `logging.keep_flight_logs` (default 100) and `video.keep_recordings` (default 0, keep all) delete the oldest flight CSVs and recordings (#60).
 - Simulator link-fault injection via `simulator.telemetry_loss_pct` (`--loss`) and `simulator.command_latency_ms` (`--latency`) (#63).
 - Confirmation prompt to land the drone before closing the window while flying (#58).
 - `CHANGELOG.md` and a tag-triggered GitHub Actions release workflow checking that the tag matches `__version__` (#64).

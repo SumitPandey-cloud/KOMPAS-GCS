@@ -34,6 +34,8 @@ video:
   video_codec: "mp4v"               # FourCC used for recordings
   auto_start_stream: false
   recording_directory: "recordings"
+  keep_recordings: 0                # newest recordings to keep, and as many snapshots; 0 = keep all
+                                    # older ones in recording_directory are deleted after each recording
 
 hud:
   enable_hud: true
@@ -53,6 +55,8 @@ logging:
   level: "INFO"                     # DEBUG, INFO, WARNING, ERROR, CRITICAL
                                     # advanced.enable_debug_mode: true overrides this with DEBUG
   save_flight_csv: true
+  keep_flight_logs: 100             # newest flight CSVs to keep; 0 = keep all
+                                    # older ones are deleted after each flight
 
 advanced:
   enable_debug_mode: false

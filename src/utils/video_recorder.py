@@ -11,6 +11,8 @@ import logging
 from typing import Optional, Dict, Any, List
 from pathlib import Path
 
+from utils.file_retention import remove_old_recordings
+
 class VideoRecorder:
     """Records video with telemetry data overlay"""
     
@@ -41,6 +43,7 @@ class VideoRecorder:
         self.codec_name = str(cfg.get("video_codec", "mp4v"))
         self.codec = cv2.VideoWriter_fourcc(*self.codec_name)
         self.resolution = (960, 720)
+        self.keep_recordings = int(cfg.get("keep_recordings", 0))
         
         # Telemetry data storage
         self.telemetry_log: List[Dict[str, Any]] = []
@@ -139,6 +142,8 @@ class VideoRecorder:
             
             self.logger.info(f"Recording stopped: {self.recording_filename}")
             self.logger.info(f"Duration: {self.recording_duration:.1f}s, Frames: {self.frames_recorded}")
+            remove_old_recordings(self.output_dir, self.keep_recordings,
+                                  just_saved=self.recording_filename)
             
             return True
             
