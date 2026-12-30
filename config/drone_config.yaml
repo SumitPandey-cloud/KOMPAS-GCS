@@ -33,6 +33,7 @@ video:
   frame_rate: 30
   video_codec: "mp4v"               # FourCC used for recordings
   auto_start_stream: false
+  no_signal_timeout_s: 1.0          # seconds without frames before "NO VIDEO SIGNAL"
   recording_directory: "recordings"
   keep_recordings: 0                # newest recordings to keep, and as many snapshots; 0 = keep all
                                     # older ones in recording_directory are deleted after each recording
