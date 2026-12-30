@@ -32,6 +32,12 @@ end-of-file fixer on the files you commit, so problems show up before you push. 
 `pre-commit run --all-files` to check everything. If you change the ruff version, change it in
 `.pre-commit-config.yaml` and in `.github/workflows/tests.yml` together.
 
+On Linux without a desktop, run the tests under a virtual display:
+
+```bash
+xvfb-run -a python -m pytest
+```
+
 ## Pull requests
 
 1. Fork the repo and create a branch from `main`.
