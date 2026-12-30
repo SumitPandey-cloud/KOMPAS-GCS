@@ -1,5 +1,7 @@
 ## What does this change?
 
+- [ ] Added a line to CHANGELOG.md under [Unreleased]
+
 ## How was it tested?
 
 - [ ] `python -m pytest` passes

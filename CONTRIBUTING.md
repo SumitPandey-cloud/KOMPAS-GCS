@@ -65,6 +65,25 @@ Follow the style of the surrounding code: PEP 8, type hints where they help,
 docstrings on public classes and functions, and `logging` rather than `print`
 in application code.
 
+## Releasing
+
+1. Update the version to `X.Y.Z` in both `src/kompas_version.py` and
+   `CITATION.cff` (along with `date-released` in `CITATION.cff`).
+2. In `CHANGELOG.md`, move the entries under `## [Unreleased]` to a new
+   `## [X.Y.Z] - YYYY-MM-DD` section, leaving an empty `## [Unreleased]`
+   heading at the top.
+3. Run `python -m pytest` and `ruff check .`, then commit the changes.
+4. Tag the release commit as `vX.Y.Z` and push the tag:
+
+```bash
+git tag vX.Y.Z
+git push origin main vX.Y.Z
+```
+
+Pushing `vX.Y.Z` runs `.github/workflows/release.yml`, which verifies that the
+tag matches `__version__` in `src/kompas_version.py` and publishes a GitHub
+Release using that version's `CHANGELOG.md` section.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the
